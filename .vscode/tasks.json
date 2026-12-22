@@ -1,0 +1,80 @@
+{
+  // mouwaddaf from the editor: Terminal > Run Task... (VS Code, Cursor, Windsurf).
+  // Requires `mouwaddaf` on PATH (pipx install .) and `mouwaddaf init` run once.
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "task",
+      "type": "promptString",
+      "description": "What should the agent work on?"
+    },
+    {
+      "id": "answer",
+      "type": "promptString",
+      "description": "Your answer to the agent's question"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "mouwaddaf: start",
+      "detail": "Split a task into chunks and schedule one session per chunk",
+      "type": "shell",
+      "command": "mouwaddaf",
+      "args": ["start", "${input:task}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "mouwaddaf: tick",
+      "detail": "Run one due session, if any, and exit",
+      "type": "shell",
+      "command": "mouwaddaf",
+      "args": ["tick"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "mouwaddaf: status",
+      "detail": "Progress, and what the agent is doing right now",
+      "type": "shell",
+      "command": "mouwaddaf",
+      "args": ["status"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "mouwaddaf: inspect",
+      "detail": "The true timeline: real agent time vs. waiting time",
+      "type": "shell",
+      "command": "mouwaddaf",
+      "args": ["inspect"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "mouwaddaf: run (foreground loop)",
+      "detail": "Keep running sessions as they come due, until the task is done",
+      "type": "shell",
+      "command": "mouwaddaf",
+      "args": ["run"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "mouwaddaf: answer",
+      "detail": "Answer the agent's question and unblock it",
+      "type": "shell",
+      "command": "mouwaddaf",
+      "args": ["answer", "${input:answer}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared" },
+      "problemMatcher": []
+    }
+  ]
+}
