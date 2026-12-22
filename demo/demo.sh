@@ -114,6 +114,12 @@ run 'mouwaddaf answer "Keep the current behaviour for existing users."'
 wait "$RUN_PID"
 RUN_PID=""
 
+# A clean run delivered every report to both stand-in webhooks.
+if grep -q '"ok":false' .mouwaddaf/journal.jsonl; then
+  echo "demo: a report could not be delivered to the local webhook receiver" >&2
+  exit 1
+fi
+
 sleep 1
 run "git log --oneline $BRANCH"
 run 'git status --short --branch'
